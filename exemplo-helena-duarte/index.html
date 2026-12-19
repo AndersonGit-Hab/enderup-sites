@@ -254,6 +254,35 @@ h2 em.quebra{display:block}
 }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* ---------- cabeçalho e topo no celular (versão G, 19/12/2026) ---------- */
+.cab{display:none}
+@media (max-width:899px){
+  .cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--lado);min-height:64px;background:var(--fundo);border-bottom:1px solid var(--borda-card);position:relative;z-index:5}
+  .cab-nome{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+  .cab-mono{width:34px;height:auto;aspect-ratio:156/99;fill:var(--anc);flex:none}
+  .cab-nome b{display:block;font-family:"Newsreader Nome",var(--titulo);font-weight:400;font-size:1.0625rem;line-height:1.15;color:var(--anc)}
+  .cab-nome small{display:block;font-size:.6875rem;letter-spacing:.04em;line-height:1.3;color:var(--prof);white-space:nowrap}
+  .cab-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--anc);color:#fff;font-weight:500;font-size:.9375rem;text-decoration:none;flex:none}
+  .cab-btn svg{width:18px;height:18px;fill:#fff}
+}
+
+@media (max-width:899px){
+  .topo .c{padding-top:8px}
+  .topo .grade{display:flex;flex-direction:column}
+  .retrato{order:-1;margin:0 auto;width:min(340px,88%)}
+  .retrato .foto{height:min(428px,calc(62svh - 72px))}
+  .nome{left:-10px;bottom:84px}
+  .selo{right:-10px;top:max(12px,min(170px,calc(100% - 230px)))}
+  .topo .texto{position:relative;z-index:2;margin:-44px calc(-1*var(--lado)) 0;padding:32px var(--lado) 8px;background:var(--fundo);border-radius:28px 28px 0 0;box-shadow:0 -10px 24px rgba(40,40,30,.08)}
+}
+
+.n-cel{display:none}
+@media (max-width:899px){.n-pc{display:none}.n-cel{display:block}}
+@media (max-width:359px){.cab-mono{display:none}}
+
+@media (max-width:899px){
+  .topo .texto{background:#FDFBF7;box-shadow:0 -10px 24px rgba(40,40,30,.08),0 -1px 0 rgba(70,55,30,.12)}
+}
 </style>
 </head>
 <body>
@@ -272,6 +301,10 @@ h2 em.quebra{display:block}
   <symbol id="i-whats" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
 </svg>
 
+<header class="cab">
+  <a class="cab-nome" href="#t-topo"><svg class="cab-mono" aria-hidden="true" focusable="false"><use href="#mono" width="100%" height="100%"/></svg><span><b>Helena Duarte</b><small>Psicóloga · CRP-13/98417</small></span></a>
+  <a class="cab-btn" href="https://wa.me/558396650731?text=Ol%C3%A1%2C%20Helena%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20como%20agendar%20uma%20sess%C3%A3o."><svg aria-hidden="true"><use href="#i-whats"/></svg>Agendar</a>
+</header>
 <main>
 <!-- 1 · topo -->
 <section class="topo" aria-labelledby="t-topo">
@@ -280,19 +313,19 @@ h2 em.quebra{display:block}
     <svg class="mono mono-b" aria-hidden="true" focusable="false"><use href="#mono" width="100%" height="100%"/></svg>
     <div class="grade">
       <div class="texto">
-        <p class="cima">Psicóloga clínica · <span class="nw">CRP-13/XXXXX</span></p>
+        <p class="cima">Psicóloga clínica · <span class="nw">CRP-13/98417</span></p>
         <h1 id="t-topo">Um espaço para compreender o que você sente <em>e descobrir novas formas de seguir.</em></h1>
         <p class="abertura"><b>Psicoterapia para adultos</b>, presencial em João&nbsp;Pessoa e online, com acompanhamento baseado na Terapia Cognitivo-Comportamental.</p>
         <a class="btn" id="btn-topo" href="https://wa.me/558396650731?text=Ol%C3%A1%2C%20Helena%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20como%20agendar%20uma%20sess%C3%A3o.">Agendar minha sessão <span class="circ"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
       </div>
       <div class="retrato">
         <div class="foto"><img src="helena-topo.webp" srcset="helena-topo-600.webp 600w, helena-topo.webp 1024w" sizes="(min-width:900px) 470px, 330px" width="1024" height="1510" fetchpriority="high" alt="Helena Duarte, psicóloga, sorrindo, de blusa clara"></div>
-        <p class="nome"><img src="helena-selo.webp" width="112" height="112" alt=""><span><b>Helena Duarte</b><small>Psicóloga clínica</small></span></p>
+        <p class="nome"><img src="helena-selo.webp" width="112" height="112" alt=""><span><span class="n-pc"><b>Helena Duarte</b><small>Psicóloga clínica</small></span><span class="n-cel"><b>Presencial e online</b><small>em João Pessoa</small></span></span></p>
         <svg class="selo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <defs><path id="circ-selo" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs>
           <circle cx="50" cy="50" r="48.5" fill="#fff" stroke="#D7D3C8"/>
           <circle cx="50" cy="50" r="28.5" fill="none" stroke="#E2DED4"/>
-          <text font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="6.4" fill="#6B6A64"><textPath href="#circ-selo" textLength="229" lengthAdjust="spacing">HELENA DUARTE · PSICÓLOGA CLÍNICA · CRP-13/XXXXX ·</textPath></text>
+          <text font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="6.4" fill="#6B6A64"><textPath href="#circ-selo" textLength="229" lengthAdjust="spacing">HELENA DUARTE · PSICÓLOGA CLÍNICA · CRP-13/98417 ·</textPath></text>
           <use href="#mono" x="31" y="36" width="38" height="25" style="fill:var(--anc)"/>
         </svg>
       </div>
@@ -389,7 +422,7 @@ h2 em.quebra{display:block}
     <svg class="mono mono-b" aria-hidden="true" focusable="false"><use href="#mono" width="100%" height="100%"/></svg>
     <div class="camadas">
       <h2 id="t-sobre">Cada pessoa carrega uma história <em class="quebra">que merece ser ouvida.</em></h2>
-      <p class="lead">Sou Helena Martins Duarte, psicóloga clínica, <span class="nw">CRP-13/XXXXX</span>.</p>
+      <p class="lead">Sou Helena Martins Duarte, psicóloga clínica, <span class="nw">CRP-13/98417</span>.</p>
       <p>Sou formada em Psicologia desde 2018 e fiz especialização em Terapia Cognitivo-Comportamental em 2020. Há oito anos atendo adultos, no consultório e online.</p>
       <hr>
       <p class="destaque-lato">Ao longo da minha trajetória, fui me interessando cada vez mais por entender como pensamentos, emoções e comportamentos se relacionam e mudam a forma como vivemos cada experiência.</p>
@@ -432,7 +465,7 @@ h2 em.quebra{display:block}
 <!-- 10 · rodapé -->
 <footer class="rodape">
   <div class="c">
-    <p class="linha1"><span>© 2026 Helena Martins Duarte · Psicóloga · <span class="nw">CRP-13/XXXXX</span></span><a href="https://wa.me/558396650731?text=Ol%C3%A1%2C%20Helena%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20como%20agendar%20uma%20sess%C3%A3o." aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#i-whats"/></svg></a></p>
+    <p class="linha1"><span>© 2026 Helena Martins Duarte · Psicóloga · <span class="nw">CRP-13/98417</span></span><a href="https://wa.me/558396650731?text=Ol%C3%A1%2C%20Helena%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20como%20agendar%20uma%20sess%C3%A3o." aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#i-whats"/></svg></a></p>
     <p class="suave">Em situação de crise, ligue para o CVV (188, 24 horas) ou para o SAMU (192).</p>
     <p class="suave">Site de demonstração. Helena Duarte é uma profissional fictícia.</p>
   </div>
@@ -442,16 +475,16 @@ h2 em.quebra{display:block}
 
 <script>
 document.documentElement.classList.add('js');
-// botão flutuante: aparece quando o botão do topo sai da tela, some enquanto o quadro de contato está na tela
+// botão flutuante: aparece quando o botão do topo e o Agendar do cabeçalho saem da tela, some enquanto o quadro de contato está na tela
 (function(){
   var fl=document.querySelector('.flutuante'),bt=document.getElementById('btn-topo'),ct=document.getElementById('contato');
   if(!('IntersectionObserver' in window)||!fl||!bt||!ct)return;
-  var vt=true,vc=false;
+  var vt=true,vc=false,vh=true,hb=document.querySelector('.cab-btn');
   var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.target===bt)vt=e.isIntersecting;else vc=e.isIntersecting});
-    fl.classList.toggle('on',!vt&&!vc);
+    es.forEach(function(e){if(e.target===bt)vt=e.isIntersecting;else if(e.target===hb)vh=e.isIntersecting;else vc=e.isIntersecting});
+    fl.classList.toggle('on',!vt&&!vh&&!vc);
   });
-  io.observe(bt);io.observe(ct);
+  io.observe(bt);if(hb)io.observe(hb);io.observe(ct);
 })();
 // sanfona: abre e fecha com transição de altura; sem script, o <details> funciona sozinho
 (function(){
